@@ -1,13 +1,13 @@
 # 🧬 Receita para recriar: SK Um por Um
 
-_Gerada sem IA, lendo 17 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
+_Gerada sem IA, lendo 64 arquivo(s). Serve para remontar este app como HTML modular — com qualquer IA, um arquivo por vez._
 
 ## 1. O que é
 
 - **Nome:** SK Um por Um
-- **Partes de código:** 14 (1 tela, 12 logica, 0 servidor, 0 dados, 1 estilo)
+- **Partes de código:** 16 (2 tela, 13 logica, 0 servidor, 0 dados, 1 estilo)
 - **Tem servidor (rotas /api):** não — dá para ser só HTML
-- **Peças de fora (bibliotecas):** react, react-dom
+- **Peças de fora (bibliotecas):** electron, fs, http, path, react, react-dom
 
 ## 2. Estrutura modular proposta
 
@@ -27,6 +27,7 @@ js/50-previa-viva.js  ← AI Studio — previa-viva.js (11/12-A) · 👁 PRÉVIA
 js/55-sk-terminal.js  ← -*- coding: utf-8 -*- (era sk_terminal.py)
 js/60-sk-um-por-um-pc.js← -*- coding: utf-8 -*- (era SK-Um-por-Um-PC.py)
 js/65-app.js          ← SK Um por Um (era app/index.html)
+js/70-inicio.js       ← SK-Um-por-Um-PC-16-12-C (1) — SK-Um-por-Um-PC-16-12-C (1) (era index.html)
 js/99-app.js          ← o último: monta a tela com o que embarcou
 ```
 
@@ -44,10 +45,12 @@ js/99-app.js          ← o último: monta a tela com o que embarcou
 | 8 | `app/js/70-terminal.js` | `js/45-terminal.js` | logica | SK Um por Um — 70-terminal.js · ⌨️ TERMINAL para TESTAR o projeto (npm install, rodar, mon | — |
 | 9 | `app/js/99-app.js` | css/app.css | logica | SK Um por Um — 99-app.js · liga as abas, o tema e carrega o que estava guardado | — |
 | 10 | `app/js/previa-viva.js` | `js/50-previa-viva.js` | logica | AI Studio — previa-viva.js (11/12-A) · 👁 PRÉVIA QUE RODA PROJETO MODULAR Pega TODOS os ar | — |
-| 11 | `sk_terminal.py` | `js/55-sk-terminal.js` | logica | -*- coding: utf-8 -*- | — |
-| 12 | `SK-Um-por-Um-PC.py` | `js/60-sk-um-por-um-pc.js` | logica | -*- coding: utf-8 -*- | — |
-| 13 | `app/css/app.css` | css/app.css | estilo | — | — |
-| 14 | `app/index.html` | `js/65-app.js` | tela | SK Um por Um | app.css, 00-base.js, 10-projeto.js, 20-mapa.js |
+| 11 | `electron/main.cjs` | css/app.css | logica | Programa do Windows feito pelo Mini SK: abre o index.html deste projeto numa janela | package.json |
+| 12 | `sk_terminal.py` | `js/55-sk-terminal.js` | logica | -*- coding: utf-8 -*- | — |
+| 13 | `SK-Um-por-Um-PC.py` | `js/60-sk-um-por-um-pc.js` | logica | -*- coding: utf-8 -*- | — |
+| 14 | `app/css/app.css` | css/app.css | estilo | — | — |
+| 15 | `app/index.html` | `js/65-app.js` | tela | SK Um por Um | app.css, manifest.json, favicon.ico, icon.svg |
+| 16 | `index.html` | `js/70-inicio.js` | tela | SK-Um-por-Um-PC-16-12-C (1) — SK-Um-por-Um-PC-16-12-C (1) | manifest.json, favicon.ico, icon.svg, apple-touch-icon.png |
 
 ## 4. Montar passo a passo (cada bloco é um pedido pronto: 📋 Copiar → colar na IA)
 
@@ -152,18 +155,27 @@ No app original ele tinha estas funções/partes: privado, Tela, __init__, log_m
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 12 — `js/65-app.js` (era `app/index.html`, 46 linhas)
+### Passo 12 — `js/65-app.js` (era `app/index.html`, 64 linhas)
 
 ```text
 Crie js/65-app.js. Ele faz: SK Um por Um.
+No app original ele tinha estas funções/partes: desligar, rol.
 Ele usa o que já foi criado em: js/10-base.js, js/15-projeto.js, js/20-mapa.js, js/25-fatiar.js, js/30-ia.js, js/35-converter.js, js/50-previa-viva.js, js/40-previa.js, js/45-terminal.js (pelo APP).
 Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
 ```
 
-### Passo 13 — `js/99-app.js` e conferir
+### Passo 13 — `js/70-inicio.js` (era `index.html`, 83 linhas)
 
 ```text
-Crie js/99-app.js: ele olha APP.modulos e monta o menu/abas com um botão para cada módulo. Depois, me mande o index.html atualizado com todos os <script src="js/…"> na ordem certa: js/00-core.js, js/10-base.js, js/15-projeto.js, js/20-mapa.js, js/25-fatiar.js, js/30-ia.js, js/35-converter.js, js/40-previa.js, js/45-terminal.js, js/50-previa-viva.js, js/55-sk-terminal.js, js/60-sk-um-por-um-pc.js, js/65-app.js, js/99-app.js.
+Crie js/70-inicio.js. Ele faz: SK-Um-por-Um-PC-16-12-C (1) — SK-Um-por-Um-PC-16-12-C (1).
+No app original ele tinha estas funções/partes: desligar, rol, rec, esc, card, show.
+Registre com APP.registrar({ nome, icone, abrir }). Devolva só o arquivo completo.
+```
+
+### Passo 14 — `js/99-app.js` e conferir
+
+```text
+Crie js/99-app.js: ele olha APP.modulos e monta o menu/abas com um botão para cada módulo. Depois, me mande o index.html atualizado com todos os <script src="js/…"> na ordem certa: js/00-core.js, js/10-base.js, js/15-projeto.js, js/20-mapa.js, js/25-fatiar.js, js/30-ia.js, js/35-converter.js, js/40-previa.js, js/45-terminal.js, js/50-previa-viva.js, js/55-sk-terminal.js, js/60-sk-um-por-um-pc.js, js/65-app.js, js/70-inicio.js, js/99-app.js.
 ```
 
 ## 5. Conferir no final
