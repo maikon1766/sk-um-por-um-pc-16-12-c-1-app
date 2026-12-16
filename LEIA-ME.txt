@@ -1,0 +1,21 @@
+SK UM POR UM — PROGRAMA DO COMPUTADOR
+=====================================
+
+COMO LIGAR
+  Dois cliques em  SK-Um-por-Um-PC.py
+  - Abre uma janela preta: ela É o app ligado. Deixe aberta (pode minimizar).
+  - O app abre sozinho no Edge/Chrome, como programa.
+  - O terminal do computador já vem ligado (aba ⌨️ Terminal): sem Termux, sem digitar código.
+  - A Monica (e as outras IAs que o navegador bloqueia) funcionam direto na aba 🤖 IA.
+
+Ou pelo terminal (cmd), dentro desta pasta:   python SK-Um-por-Um-PC.py
+
+NOVO (16/12-C)
+  - 🧰 O que está instalado (aba ⌨️ Terminal): mostra Python, pip, PyInstaller, Node, npm, Git, Ollama e o espaço livre; ⬇ Instalar o que falta (você vê no terminal).
+  - 📦 Gerar .exe do projeto: faz um programa .exe (com o PyInstaller) e põe na pasta Downloads. O .exe liga num terminal e abre no Edge, igual este.
+  - 🐙 Importar do repositório (GitHub), na aba 📁 Projeto.
+
+PRECISA
+  Python 3 (grátis, python.org — na instalação marque "Add python.exe to PATH").
+
+Fechar a janela preta = desliga o app. O que você importou e converteu fica guardado no navegador deste computador.

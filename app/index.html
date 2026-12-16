@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SK Um por Um</title>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem('upu-tema')||'escuro'}catch(e){document.documentElement.dataset.tema='escuro'}</script>
+<link rel="stylesheet" href="css/app.css">
+  <!-- PWA:inicio (gerado pelo Mini SK — pode refazer no painel 📱 PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00ffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SK Um por Um">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      addEventListener('load', function () { navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('Service worker:', e); }); });
+    }
+  </script>
+  <!-- PWA:fim -->
+</head>
+<body>
+<header class="topo">
+  <b class="marca">🔧 SK Um por Um</b><span class="ver" id="ver"></span>
+  <span class="cresce"></span>
+  <button class="bt mini" id="bt-tema" title="Claro / escuro">🌙</button>
+</header>
+<nav class="abas" id="abas">
+  <button data-aba="projeto" class="on">📁 Projeto</button>
+  <button data-aba="mapa">🧭 Mapa</button>
+  <button data-aba="converter">🔁 Converter</button>
+  <button data-aba="previa">👁 Prévia</button>
+  <button data-aba="terminal">⌨️ Terminal</button>
+  <button data-aba="ia">🤖 IA</button>
+</nav>
+<main>
+  <section class="painel on" id="p-projeto"></section>
+  <section class="painel" id="p-mapa"></section>
+  <section class="painel" id="p-converter"></section>
+  <section class="painel" id="p-previa"></section>
+  <section class="painel" id="p-terminal"></section>
+  <section class="painel" id="p-ia"></section>
+</main>
+<div id="aviso" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/00-base.js"></script>
+<script src="js/10-projeto.js"></script>
+<script src="js/20-mapa.js"></script>
+<script src="js/30-fatiar.js"></script>
+<script src="js/40-ia.js"></script>
+<script src="js/50-converter.js"></script>
+<script src="js/previa-viva.js"></script>
+<script src="js/60-previa.js"></script>
+<script src="js/70-terminal.js"></script>
+<script src="js/99-app.js"></script>
+</body>
+</html>
